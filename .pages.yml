@@ -16,20 +16,18 @@ media:
     input: images
     output: /images
     categories: [image]
-
 content:
   - name: site
     label: Home & Clinic Stats
     type: file
     path: data/site.json
-    format: json
     fields:
       - name: dentistsTrained
         label: Dentists Trained Count
         type: number
         required: true
         default: 500
-        description: Number shown on Home ("500+ Dentists Trained"), Workshops, and Our Doctors pages.
+        description: 'Number shown on Home ("500+ Dentists Trained"), Workshops, and Our Doctors pages.'
         options:
           min: 0
       - name: workshopsConducted
@@ -53,7 +51,6 @@ content:
     label: Workshops
     type: file
     path: data/workshops.json
-    format: json
     fields:
       - name: workshops
         label: Workshop Cards
@@ -71,7 +68,7 @@ content:
           - name: schedule
             label: Schedule / Batch Info (optional)
             type: string
-            description: Example - "Next batch: Jan 2027 · Kannur"
+            description: 'Example - "Next batch: Jan 2027 • Kannur"'
           - name: image
             label: Workshop Image (Upload)
             type: image
@@ -99,7 +96,7 @@ content:
         list: true
         fields:
           - name: caption
-            label: Caption / Alt Text
+            label: Caption
             type: string
             required: true
           - name: image
@@ -115,7 +112,6 @@ content:
     label: Smile Gallery
     type: file
     path: data/gallery.json
-    format: json
     fields:
       - name: items
         label: Gallery Photos
