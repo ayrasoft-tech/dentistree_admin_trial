@@ -2,50 +2,10 @@
   "workshops": [
     {
       "title": "CROWN & BRIDGE WORKSHOP",
-      "description": "Teaches you the basic preparation and the art of designing denture-free restorations.",
-      "schedule": "",
-      "image": "images/teeth screw.jpg",
-      "cloudinaryUrl": "",
-      "imageAlt": "Dental crown illustration",
-      "enquirySubject": "Crown and Bridge Workshop",
+      "description": "Teaches you the basic preparation and the art of designing denture-free restorations.\n\n",
+      "image": "/images/workshops/teeth-screw.jpg",
+      "enquirySubject": "https://wa.me/<6282359225>?text=<hi i wanted to enquire about>",
       "active": true
-    },
-    {
-      "title": "VENEER WORKSHOP",
-      "description": "Teaches you to plan a proper smile design and execute long-lasting aesthetic restorations.",
-      "schedule": "",
-      "image": "images/smile.jpg",
-      "cloudinaryUrl": "",
-      "imageAlt": "Smile close-up",
-      "enquirySubject": "Veneer Workshop",
-      "active": true
-    },
-    {
-      "title": "POSTERIOR BONDED PROGRAMME",
-      "description": "Explore the art of preparation and bonding for posterior restorations.",
-      "schedule": "",
-      "image": "images/teeths .jpg",
-      "cloudinaryUrl": "",
-      "imageAlt": "Dental illustration",
-      "enquirySubject": "Posterior Bonded Programme",
-      "active": true
-    }
-  ],
-  "moments": [
-    {
-      "caption": "Workshop photo placeholder",
-      "image": "",
-      "cloudinaryUrl": ""
-    },
-    {
-      "caption": "Workshop photo placeholder",
-      "image": "",
-      "cloudinaryUrl": ""
-    },
-    {
-      "caption": "Workshop photo placeholder",
-      "image": "",
-      "cloudinaryUrl": ""
     }
   ]
 }
