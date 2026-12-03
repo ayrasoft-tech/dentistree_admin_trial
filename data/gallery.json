@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "title": "DentisTree Clinical Team",
+      "caption": "Dr. Arjun Chellath and the DentisTree clinical team in Thalassery, Kannur.",
+      "category": "Clinic",
+      "image": "images/optimized/clinicians.webp",
+      "cloudinaryUrl": "",
+      "published": true
+    },
+    {
+      "title": "Patient Consultation",
+      "caption": "Thoughtful, patient-centred treatment planning designed around preserving natural teeth.",
+      "category": "Clinic",
+      "image": "images/optimized/consultation.webp",
+      "cloudinaryUrl": "",
+      "published": true
+    }
+  ]
+}

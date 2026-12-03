@@ -1,0 +1,157 @@
+media:
+  - name: gallery
+    label: Smile Gallery Images
+    input: images/gallery
+    output: /images/gallery
+    categories: [image]
+    rename: safe
+  - name: workshops
+    label: Workshop Images
+    input: images/workshops
+    output: /images/workshops
+    categories: [image]
+    rename: safe
+  - name: site_images
+    label: Existing Site Images
+    input: images
+    output: /images
+    categories: [image]
+
+content:
+  - name: site
+    label: Home & Clinic Stats
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: dentistsTrained
+        label: Dentists Trained Count
+        type: number
+        required: true
+        default: 500
+        description: Number shown on Home ("500+ Dentists Trained"), Workshops, and Our Doctors pages.
+        options:
+          min: 0
+      - name: workshopsConducted
+        label: Workshops Conducted Count
+        type: number
+        required: true
+        default: 60
+        description: Number shown in the Workshops page statistics bar.
+        options:
+          min: 0
+      - name: bondedRestorations
+        label: Bonded Restorations Count
+        type: number
+        required: true
+        default: 400
+        description: Number shown in the Workshops page statistics bar.
+        options:
+          min: 0
+
+  - name: workshops
+    label: Workshops
+    type: file
+    path: data/workshops.json
+    format: json
+    fields:
+      - name: workshops
+        label: Workshop Cards
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Workshop Title
+            type: string
+            required: true
+          - name: description
+            label: Short Description
+            type: text
+            required: true
+          - name: schedule
+            label: Schedule / Batch Info (optional)
+            type: string
+            description: Example - "Next batch: Jan 2027 · Kannur"
+          - name: image
+            label: Workshop Image (Upload)
+            type: image
+            description: Upload directly here, or paste a Cloudinary URL below.
+            options:
+              media: workshops
+          - name: cloudinaryUrl
+            label: Cloudinary Image URL (optional)
+            type: string
+            description: If filled, this URL is used instead of the uploaded image above.
+          - name: imageAlt
+            label: Image Alt Text
+            type: string
+          - name: enquirySubject
+            label: Enquiry Subject
+            type: string
+            description: Pre-fills the enquiry link (defaults to Workshop Title if left blank).
+          - name: active
+            label: Visible on Website
+            type: boolean
+            default: true
+      - name: moments
+        label: Workshop Moments Photos
+        type: object
+        list: true
+        fields:
+          - name: caption
+            label: Caption / Alt Text
+            type: string
+            required: true
+          - name: image
+            label: Photo (Upload)
+            type: image
+            options:
+              media: workshops
+          - name: cloudinaryUrl
+            label: Cloudinary Image URL (optional)
+            type: string
+
+  - name: gallery
+    label: Smile Gallery
+    type: file
+    path: data/gallery.json
+    format: json
+    fields:
+      - name: items
+        label: Gallery Photos
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: caption
+            label: Description / Story
+            type: text
+          - name: category
+            label: Category
+            type: select
+            default: Clinic
+            options:
+              values:
+                - Clinic
+                - Smile Design
+                - Veneers & Crowns
+                - Implants
+                - Biomimetic Dentistry
+                - Workshops
+          - name: image
+            label: Image (Upload)
+            type: image
+            description: Upload directly here, or paste a Cloudinary URL below.
+            options:
+              media: gallery
+          - name: cloudinaryUrl
+            label: Cloudinary Image URL (optional)
+            type: string
+            description: If filled, this URL is used instead of the uploaded image above.
+          - name: published
+            label: Visible on Website
+            type: boolean
+            default: true

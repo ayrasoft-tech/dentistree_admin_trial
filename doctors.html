@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Doctors &amp; Team | DentisTree Dental Clinic</title>
+  <meta name="description"
+    content="Meet DentisTree clinicians Dr. Arjun Chellath, Dr. Sneha Suresh, and dedicated dental assistants Sharanya and Amrutha in Thalassery, Kannur.">
+  <meta property="og:title" content="Meet Our Doctors &amp; Team | DentisTree">
+  <meta property="og:description" content="Experienced, thoughtful dental care in Thalassery, Kannur, Kerala.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="dentistree_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/cms.js"></script>
+  <style>
+    /* Reduce hero bottom padding & spacing to avoid empty gap */
+    .page-hero {
+      padding: clamp(40px, 5vw, 60px) 0 24px !important;
+    }
+
+    /* Clean Seamless Cutout Showcase (No Boxed Background) */
+    .doctor-showcase {
+      padding: 0 0 clamp(60px, 8vw, 100px);
+      background: #ffffff;
+    }
+
+    .doctor-profile-editorial {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: start;
+      gap: clamp(36px, 5vw, 76px);
+      padding: clamp(36px, 5vw, 64px) 0;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+
+    .doctor-profile-editorial:first-child {
+      padding-top: 10px;
+    }
+
+    .doctor-profile-editorial:last-child {
+      border-bottom: none;
+    }
+
+    .doctor-profile-editorial:nth-child(even) {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .doctor-profile-editorial:nth-child(even) .doctor-cutout-wrap {
+      order: 2;
+    }
+
+    /* Cutout Container - Completely Transparent & Seamless */
+    .doctor-cutout-wrap {
+      position: relative;
+      background: transparent !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: clamp(380px, 44vw, 540px);
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Elegant Ambient Aura Behind Cutout (Organic, No Hard Edges) */
+    .doctor-cutout-aura {
+      position: absolute;
+      width: clamp(280px, 32vw, 420px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(89, 165, 2, 0.12) 0%, rgba(40, 139, 180, 0.06) 45%, transparent 70%);
+      filter: blur(28px);
+      z-index: 0;
+      pointer-events: none;
+      animation: auraPulse 6s ease-in-out infinite;
+    }
+
+    /* Delicate Decorative Rings */
+    .doctor-cutout-ring {
+      position: absolute;
+      width: clamp(300px, 35vw, 450px);
+      aspect-ratio: 1;
+      border: 1px dashed rgba(89, 165, 2, 0.22);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+      animation: ringSpin 35s linear infinite;
+    }
+
+    .doctor-cutout-ring-2 {
+      position: absolute;
+      width: clamp(220px, 26vw, 340px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(89, 165, 2, 0.12);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+      animation: ringCounterSpin 25s linear infinite;
+    }
+
+    /* The Cutout Image with Natural Drop Shadow and Floating Animation */
+    .doctor-cutout-img {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: clamp(380px, 45vw, 520px);
+      object-fit: contain;
+      filter: drop-shadow(0 18px 30px rgba(23, 43, 58, 0.13));
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+      animation: doctorFloat 5.2s ease-in-out infinite;
+      -webkit-mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.6) 94%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.6) 94%, transparent 100%);
+    }
+
+    .cutout-delay-1 {
+      animation-delay: -1.8s;
+    }
+
+    .cutout-delay-2 {
+      animation-delay: -3.2s;
+    }
+
+    .cutout-delay-3 {
+      animation-delay: -4.5s;
+    }
+
+    .doctor-cutout-wrap:hover .doctor-cutout-img {
+      transform: translateY(-8px) scale(1.025);
+      filter: drop-shadow(0 26px 42px rgba(89, 165, 2, 0.22));
+    }
+
+    /* Keyframe Animations */
+    @keyframes doctorFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes auraPulse {
+
+      0%,
+      100% {
+        transform: scale(0.92);
+        opacity: 0.65;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @keyframes ringSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes ringCounterSpin {
+      from {
+        transform: rotate(360deg);
+      }
+
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    /* Refined Doctor Info Typography */
+    .doctor-info h2 {
+      font-family: var(--display);
+      font-size: clamp(34px, 4.4vw, 52px);
+      line-height: 1.1;
+      margin: 10px 0 6px;
+      color: var(--ink);
+    }
+
+    .doctor-info .doctor-role {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--deep);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .doctor-info .doctor-credentials {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: #55686f;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .doctor-info p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .doctor-info .quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      border-left: 3px solid var(--deep);
+      padding: 8px 0 8px 20px;
+      margin: 24px 0 28px;
+      background: #f7faf7;
+      border-radius: 0 10px 10px 0;
+    }
+
+    @media (max-width: 900px) {
+
+      .doctor-profile-editorial,
+      .doctor-profile-editorial:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 44px 0;
+      }
+
+      .doctor-profile-editorial:nth-child(even) .doctor-cutout-wrap {
+        order: 0;
+      }
+
+      .doctor-cutout-wrap {
+        min-height: 360px;
+      }
+
+      .doctor-cutout-img {
+        max-height: 380px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= SITE HEADER ======= -->
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="index.html" aria-label="DentisTree home">
+        <img src="dentistree_logo.png" alt="DentisTree">
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="doctors.html" aria-current="page">Our Doctors</a>
+        <a href="treatments.html">Treatments</a>
+        <a href="workshops.html">Workshops</a>
+        <a href="gallery.html">Smile Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn" href="contact.html">Book an Appointment <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======= HERO BANNER ======= -->
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Home</a> / Our Doctors &amp; Team</div>
+        <div class="eyebrow">The people behind your care</div>
+        <h1 class="display">Clinical experience, <em>human understanding.</em></h1>
+        <p class="lead">Meet the DentisTree clinicians and dedicated dental care team who bring careful planning,
+          restorative expertise, and patient-centred care to our clinic.</p>
+      </div>
+    </section>
+
+    <!-- ======= DOCTORS & TEAM SHOWCASE ======= -->
+    <section class="section doctor-showcase">
+      <div class="wrap">
+
+        <!-- 01: Dr. Arjun Chellath -->
+        <article class="doctor-profile-editorial">
+          <div class="doctor-cutout-wrap">
+            <div class="doctor-cutout-aura" aria-hidden="true"></div>
+            <div class="doctor-cutout-ring" aria-hidden="true"></div>
+            <div class="doctor-cutout-ring-2" aria-hidden="true"></div>
+            <img class="doctor-cutout-img" src="images/doctor.png" alt="Dr. Arjun Chellath, Chief Dentist at DentisTree"
+              loading="eager">
+          </div>
+          <div class="doctor-info reveal">
+            <div class="eyebrow">Chief Dentist</div>
+            <h2>Dr. Arjun Chellath</h2>
+            <div class="doctor-role">BDS, MDS</div>
+            <div class="doctor-credentials">Prosthodontist | Implantologist | Biomimetic Dentist | Dental Educator</div>
+            <p>With 12 years of experience in dentistry, Dr. Arjun Chellath brings together clinical expertise,
+              precision, and a passion for excellence.</p>
+            <p>An MDS-qualified Prosthodontist and Implantologist, he specialises in biomimetic dentistry, advanced
+              bonded restorations, veneers, crowns, bridges, dental implants, and smile designing.</p>
+            <p>His approach goes beyond simply restoring teeth — it is about preserving what is natural, recreating what
+              is lost, and delivering results that look, feel, and function like the real thing.</p>
+            <p>His clinical expertise also extends to root canal treatments and retreatments, surgical procedures, cast
+              partial dentures, and complete dentures, making him well-equipped to handle a wide spectrum of restorative
+              and rehabilitative dental needs.</p>
+            <p>Beyond clinical practice, Dr. Arjun is a passionate dental educator and trainer, conducting hands-on
+              workshops across Kerala. Having trained over <span data-stat="dentistsTrained">500</span> dentists as of 2026, he continues to share his knowledge
+              and inspire the next generation of clinicians.</p>
+            <blockquote class="quote">“Dentistry is not just about creating beautiful smiles. It is about restoring
+              confidence, preserving nature, and pursuing excellence in every detail.”</blockquote>
+            <a class="btn btn-green" href="contact.html?doctor=arjun">Request an Appointment <span>↗</span></a>
+          </div>
+        </article>
+
+        <!-- 02: Dr. Sneha Suresh -->
+        <article class="doctor-profile-editorial">
+          <div class="doctor-cutout-wrap">
+            <div class="doctor-cutout-aura" aria-hidden="true"></div>
+            <div class="doctor-cutout-ring" aria-hidden="true"></div>
+            <div class="doctor-cutout-ring-2" aria-hidden="true"></div>
+            <img class="doctor-cutout-img cutout-delay-1" src="images/sneha.png"
+              alt="Dr. Sneha Suresh, Associate Dentist at DentisTree" loading="lazy">
+          </div>
+          <div class="doctor-info reveal">
+            <div class="eyebrow">Associate Dentist</div>
+            <h2>Dr. Sneha Suresh</h2>
+            <div class="doctor-role">BDS</div>
+            <div class="doctor-credentials">Special interest in biomimetic dentistry</div>
+            <p>Dr. Sneha Suresh is an associate dentist at DentisTree and a BDS graduate with three years of clinical
+              experience, with a special interest in biomimetic dentistry.</p>
+            <p>She is well-versed in restorative dentistry and crown, with a focus on preserving natural tooth structure
+              and delivering functional, aesthetic, and long-lasting dental solutions.</p>
+            <p>At DentisTree, she shares our commitment to quality, precision, and patient-centred care.</p>
+            <a class="btn btn-green" href="contact.html?doctor=sneha">Request an Appointment <span>↗</span></a>
+          </div>
+        </article>
+
+        <!-- 03: Sharanya -->
+        <article class="doctor-profile-editorial">
+          <div class="doctor-cutout-wrap">
+            <div class="doctor-cutout-aura" aria-hidden="true"></div>
+            <div class="doctor-cutout-ring" aria-hidden="true"></div>
+            <img class="doctor-cutout-img cutout-delay-2" src="images/sharanya.png"
+              alt="Sharanya, Dental Assistant at DentisTree" loading="lazy">
+          </div>
+          <div class="doctor-info reveal">
+            <div class="eyebrow">Dental Assistant</div>
+            <h2>Sharanya</h2>
+            <div class="doctor-role">Clinical Dental Assistant</div>
+            <div class="doctor-credentials">8 Years of Clinical Experience</div>
+            <p>Sharanya is a dedicated dental assistant with 8 years of experience in dentistry. She has good knowledge
+              of dental procedures and is well-trained in assisting with rubber dam isolation, biomimetic restorations,
+              and general dentistry.</p>
+            <p>Her experience and commitment contribute to providing smooth, efficient, and comfortable dental care for
+              our patients.</p>
+          </div>
+        </article>
+
+        <!-- 04: Amrutha Suresh -->
+        <article class="doctor-profile-editorial">
+          <div class="doctor-cutout-wrap">
+            <div class="doctor-cutout-aura" aria-hidden="true"></div>
+            <div class="doctor-cutout-ring" aria-hidden="true"></div>
+            <img class="doctor-cutout-img cutout-delay-3" src="images/amrutha.png"
+              alt="Amrutha Suresh, Dental Assistant at DentisTree" loading="lazy">
+          </div>
+          <div class="doctor-info reveal">
+            <div class="eyebrow">Dental Assistant</div>
+            <h2>Amrutha Suresh</h2>
+            <div class="doctor-role">Clinical Dental Assistant</div>
+            <div class="doctor-credentials">3 Years of Clinical Experience</div>
+            <p>Meet Amrutha Suresh!</p>
+            <p>Amrutha is an experienced dental assistant at DentisTree, bringing 3 years of experience in dentistry.
+              She is specially trained in assisting with rubber dam isolation, biomimetic restorations, and a wide range
+              of general dental procedures.</p>
+            <p>Her dedication, clinical support, and attention to detail help ensure a smooth and comfortable experience
+              for every patient.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ======= CTA SECTION ======= -->
+    <section class="cta-section">
+      <div class="wrap cta-row">
+        <div>
+          <div class="eyebrow">DentisTree · Thalassery, Kannur</div>
+          <h2>Let's talk about your smile.</h2>
+          <p>Tell us what brings you in and our team will help guide your next steps.</p>
+        </div>
+        <a class="btn" href="contact.html">Book an Appointment <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="dentistree_logo.png" alt="DentisTree">
+          <p>Thoughtful dentistry, personalised care and a focus on preserving natural tooth structure.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="about.html">About DentisTree</a>
+            <a href="doctors.html" aria-current="page">Our Doctors</a>
+            <a href="treatments.html">Treatments</a>
+            <a href="biomimetic.html">Biomimetic Dentistry</a>
+          </div>
+        </div>
+        <div>
+          <h4>Discover</h4>
+          <div class="footer-links">
+            <a href="gallery.html">Smile Gallery</a>
+            <a href="workshops.html">Upcoming Workshops</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="footer-contact">
+          <h4>Find us</h4>
+          <p>DentisTree<br>VM Bazaar near Bypass service road, Chirakkuni, Palayad P.O, Thalassery, Kannur DIST, Keralam
+            - 670661</p>
+          <p><a data-contact="phone" href="tel:6363312164">+91 6363312164</a></p>
+          <p><a data-contact="email" href="mailto:dentistreechirakkuni@gmail.com">dentistreechirakkuni@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> DentisTree. All rights reserved.</span>
+        <span>Thoughtful dental care · Thalassery, Kannur</span>
+        <span class="footer-watermark">Developed by <a href="https://ayrasoft.vercel.app" target="_blank"
+            rel="noopener noreferrer">ayrasoft</a></span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
