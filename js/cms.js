@@ -157,10 +157,25 @@
                 body.appendChild(desc);
               }
 
-              var subject = (w.enquirySubject && String(w.enquirySubject).trim()) || String(w.title);
+              var directUrl = '';
+              if (w.enquiryUrl && String(w.enquiryUrl).trim()) {
+                directUrl = String(w.enquiryUrl).trim();
+              } else if (w.enquirySubject && /^https?:\/\//i.test(String(w.enquirySubject).trim())) {
+                directUrl = String(w.enquirySubject).trim();
+              }
+
               var link = document.createElement('a');
               link.className = 'register';
-              link.href = 'contact.html?subject=' + encodeURIComponent(subject);
+              if (directUrl && /^(https?:\/\/|mailto:|tel:)/i.test(directUrl)) {
+                link.href = directUrl;
+                if (/^https?:\/\//i.test(directUrl)) {
+                  link.target = '_blank';
+                  link.rel = 'noopener noreferrer';
+                }
+              } else {
+                var subject = (w.enquirySubject && String(w.enquirySubject).trim()) || String(w.title);
+                link.href = 'contact.html?subject=' + encodeURIComponent(subject);
+              }
               link.textContent = 'Enquire →';
 
               card.appendChild(img);

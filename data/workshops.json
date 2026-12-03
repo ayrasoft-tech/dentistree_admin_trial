@@ -2,10 +2,11 @@
   "workshops": [
     {
       "title": "CROWN & BRIDGE WORKSHOP",
-      "description": "Teaches you the basic preparation and the art of designing denture-free restorations.\n\n",
+      "description": "Teaches you the basic preparation and the art of designing denture-free restorations.",
       "schedule": "jun2027",
       "image": "/images/workshops/teeth-screw.jpg",
-      "enquirySubject": "https://wa.me/<6282359225>?text=<hi i wanted to enquire about>",
+      "enquirySubject": "Crown and Bridge Workshop",
+      "enquiryUrl": "https://wa.me/916282359225?text=Hi%20I%20wanted%20to%20enquire%20about",
       "active": true
     }
   ]

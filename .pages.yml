@@ -85,7 +85,11 @@ content:
           - name: enquirySubject
             label: Enquiry Subject
             type: string
-            description: Pre-fills the enquiry link (defaults to Workshop Title if left blank).
+            description: Plain text subject for Contact page (defaults to Workshop Title).
+          - name: enquiryUrl
+            label: Direct Enquiry Link / WhatsApp URL (optional)
+            type: string
+            description: Optional full link such as https://wa.me/916282359225?text=Hi (no < > brackets). Overrides Contact page link if filled.
           - name: active
             label: Visible on Website
             type: boolean
