@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ayrasoft-tech.github.io/dentistree/sitemap.xml
+Sitemap: https://dentistree-admin-trial.pages.dev/sitemap.xml
 
