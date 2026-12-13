@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180"><defs>
+<linearGradient id="enamel" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#fffef7"/><stop offset=".72" stop-color="#e5e3d8"/><stop offset="1" stop-color="#c8c9bf"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#707f85"/><stop offset=".3" stop-color="#e0e8e9"/><stop offset=".5" stop-color="#9ba8ac"/><stop offset=".7" stop-color="#f6faf9"/><stop offset="1" stop-color="#66787d"/></linearGradient>
+<linearGradient id="gum" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc0b6"/><stop offset=".45" stop-color="#ed8f8d"/><stop offset="1" stop-color="#d35e6d"/></linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e97179"/><stop offset=".45" stop-color="#c94f62"/><stop offset="1" stop-color="#f59398"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#e4f5fb" stop-opacity=".75"/><stop offset="1" stop-color="#a2cedd" stop-opacity=".9"/></linearGradient>
+<radialGradient id="shine"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<path id="tooth" d="M78 39C60 28 36 35 35 58c-1 17 11 32 14 50 2 14 3 37 12 39 10 2 7-33 18-38 12-6 10 38 21 38 11 0 11-29 15-45 4-17 15-32 10-48-6-21-28-23-47-15Z"/>
+<path id="cap" d="M80 33C64 20 42 24 38 45c-3 17 4 29 9 42 3 10 18 13 33 13s31-3 34-13c5-13 12-28 8-43-5-20-26-23-42-11Z"/>
+</defs><use href="#tooth" fill="url(#enamel)" stroke="#ded8ba"/>
+<path d="M78 49c-18-11-31-2-29 14 1 13 11 28 14 45l3 25 5-31 7-17 8 18 10 28 3-27c1-21 12-31 11-43-1-16-18-22-32-12Z" fill="#f4bc9b" stroke="#e6a983" stroke-width="2"/>
+<path d="M78 65c-16-13-22-3-16 11 7 14 10 20 7 39l9-26 13 26c-4-20 1-28 8-40 6-11-3-24-21-10Z" fill="#df7882"/>
+<path d="M79 72v17m0-4-10 38m10-38 15 38" fill="none" stroke="#b74765" stroke-width="3" stroke-linecap="round"/>
+<path d="m86 70 19-43" stroke="#758c98" stroke-width="3"/>
+<g transform="rotate(23 108 24)"><rect x="102" y="9" width="12" height="31" rx="5" fill="#178cc0" stroke="#09638d"/><path d="M104 17h8m-8 5h8m-8 5h8" stroke="#7ccbe5" stroke-width="2"/></g></svg>

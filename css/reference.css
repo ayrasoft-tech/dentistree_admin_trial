@@ -1,0 +1,107 @@
+/* Shared reference styling, scoped to the two refreshed pages. */
+.reference-page {
+  --ink:#0b1c35;
+  --green:#579f00;
+  --deep:#4a8b00;
+  --muted:#626b73;
+  --page-width:1120px;
+  color:var(--ink);
+}
+
+.reference-page .site-header,.reference-page .site-header.scrolled {
+  height:100px;
+  background:#fff;
+  border-bottom:1px solid #edf0ed;
+}
+
+.reference-page .nav-wrap {
+  width:min(var(--page-width),calc(100% - 40px));
+}
+
+.reference-page .brand,.reference-page .site-header.scrolled .brand {
+  width:138px;
+  height:90px;
+  flex-basis:138px;
+}
+
+.reference-page .brand img,.reference-page .site-header.scrolled .brand img {
+  width:138px;
+  height:90px;
+}
+
+.reference-page .nav .btn {
+  background:var(--green);
+  border-color:var(--green);
+  border-radius:10px;
+}
+
+.reference-page :is(a,button):focus-visible {
+  outline:3px solid #007ba6;
+  outline-offset:5px;
+}
+
+.skip-link {
+  position:fixed;
+  left:16px;
+  top:-100px;
+  padding:10px 18px;
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink);
+  z-index:100;
+}
+
+.skip-link:focus {
+  top:12px;
+}
+
+.reference-page .footer {
+  margin-top:56px;
+}
+
+.reference-page .footer-contact {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+.reference-page .footer-watermark a {
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+@media(max-width:760px) {
+  .reference-page .site-header,.reference-page .site-header.scrolled {
+    height:90px;
+  }
+  .reference-page .brand,.reference-page .site-header.scrolled .brand {
+    width:116px;
+    height:80px;
+    flex-basis:116px;
+  }
+  .reference-page .brand img,.reference-page .site-header.scrolled .brand img {
+    width:116px;
+    height:80px;
+  }
+  .reference-page .menu-toggle {
+    padding:10px 0 10px 10px;
+  }
+  .reference-page .menu-toggle span {
+    width:27px;
+    height:2px;
+    margin:5px;
+  }
+  .reference-page .menu-toggle[aria-expanded=true] span:first-child {
+    transform:translateY(7px) rotate(45deg);
+  }
+  .reference-page .menu-toggle[aria-expanded=true] span:last-child {
+    transform:translateY(-7px) rotate(-45deg);
+  }
+  .reference-page .nav {
+    top:90px;
+    max-height:calc(100dvh - 90px);
+    overflow-y:auto;
+  }
+  .reference-page .footer {
+    margin-top:32px;
+  }
+}
