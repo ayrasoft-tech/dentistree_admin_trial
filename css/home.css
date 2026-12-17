@@ -101,6 +101,53 @@
   mask-image:linear-gradient(#000 80%,transparent 100%);
 }
 
+@media (max-width:599px) {
+  .hero2 {
+    display:grid;
+    grid-template-columns:40% 60%;
+    padding:24px 0 0;
+  }
+  .hero2-copy {
+    display:contents;
+  }
+  .hero2-heading, .hero2-divider, .hero2-desc {
+    grid-column:1 / -1;
+    margin-left:6px;
+    margin-right:6px;
+  }
+  .hero2-heading {
+    font-size:clamp(26px,7.5vw,40px);
+    margin-bottom:0;
+  }
+  .hero2-desc {
+    max-width:none;
+    font-size:clamp(13px,3.5vw,16px);
+    margin-bottom:4px;
+  }
+  .hero2-dr {
+    margin-left:6px;
+    width:calc(100% + 10px);
+  }
+  .hero2-dr em {
+    white-space:normal;
+  }
+  .hero2-photo-wrap {
+    position:static;
+    width:100%;
+    align-self:end;
+  }
+  .hero2-photo {
+    mask-image:none;
+  }
+  .hero2-leaf-bg {
+    top:auto;
+    bottom:0;
+    right:-12%;
+    width:85%;
+    height:68%;
+  }
+}
+
 .stat-banner {
   background:linear-gradient(110deg,#579f00,#529900);
   color:#fff;

@@ -62,6 +62,96 @@
       transform: translateY(-1px);
     }
 
+    .workshop-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .workshop-actions > * {
+      min-height: 44px;
+      padding: 10px 16px;
+      font: 700 13px/1.3 var(--sans);
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .workshop-actions .register {
+      background: var(--workshop-accent-dark);
+    }
+
+    .workshop-learn {
+      cursor: pointer;
+      color: var(--workshop-accent-dark);
+      background: white;
+      border: 1px solid var(--workshop-accent);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .workshop-learn:not(:hover, :focus-visible) {
+        animation: workshop-blink 1.6s ease-in-out 3;
+      }
+      @keyframes workshop-blink {
+        50% { background: #d8f1fc; box-shadow: 0 0 0 4px #288bb421; }
+      }
+    }
+
+    .workshop-faq {
+      width: min(640px, calc(100% - 28px));
+      max-height: 85dvh;
+      border: 0;
+      border-radius: 20px;
+      padding: 0;
+      color: var(--ink);
+      overscroll-behavior: contain;
+      font-size: 15px;
+    }
+
+    .workshop-faq::backdrop { background: #10232eba; }
+    body:has(.workshop-faq[open]) { overflow: hidden; }
+
+    .faq-header {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--workshop-bg);
+      padding: 14px clamp(18px, 4vw, 32px);
+    }
+
+    .faq-header h2 { font-size: clamp(15px, 3.5vw, 19px); margin: 0; line-height: 1.3; }
+    .faq-header button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: white;
+      color: var(--workshop-accent-dark);
+      font-size: 26px;
+      cursor: pointer;
+    }
+    .faq-copy { padding: 20px clamp(18px, 4vw, 32px) 28px; }
+    .faq-copy > em { color: var(--workshop-accent-dark); font: italic 19px/1.4 var(--serif); }
+    .faq-copy h3 { font-size: 21px; margin: 20px 0; line-height: 1.3; }
+    .faq-copy h4 { margin: 20px 0 8px; font-size: 16px; line-height: 1.45; }
+    .faq-copy p { margin: 0 0 12px; }
+    .faq-copy ul { margin: 0; padding-left: 20px; }
+    .faq-copy li + li { margin-top: 6px; }
+    .faq-copy li::marker { color: var(--workshop-accent); }
+
+    @media (max-width: 700px) {
+      .workshop-card:has(.workshop-actions) {
+        grid-template-columns: 68px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+      }
+      .workshop-card:has(.workshop-actions) h3 { font-size: 13px; line-height: 1.4; }
+      .workshop-card:has(.workshop-actions) p { font-size: 12px; }
+      .workshop-actions { grid-column: 1 / -1; }
+      .workshop-actions > * { flex: 1; padding-inline: 8px; }
+    }
+
     .workshop-page .work-stats {
       background: var(--workshop-accent);
     }
@@ -155,7 +245,10 @@
             <h3>CROWN &amp; BRIDGE WORKSHOP</h3>
             <p>Teaches you the basic preparation and the art of designing denture-free restorations.</p>
           </div>
-          <a class="register" href="contact.html?subject=Crown%20and%20Bridge%20Workshop">Enquire →</a>
+          <div class="workshop-actions">
+            <button class="workshop-learn" type="button" aria-haspopup="dialog" aria-controls="crown-bridge-faq">Learn More</button>
+            <a class="register" href="contact.html?subject=Crown%20and%20Bridge%20Workshop">Enquire Now →</a>
+          </div>
         </article>
 
         <article class="workshop-card">
@@ -176,6 +269,29 @@
           <a class="register" href="contact.html?subject=Posterior%20Bonded%20Programme">Enquire →</a>
         </article>
       </div>
+
+      <dialog id="crown-bridge-faq" class="workshop-faq" aria-labelledby="crown-bridge-title">
+        <div class="faq-header">
+          <h2 id="crown-bridge-title">CROWN &amp; BRIDGE WORKSHOP</h2>
+          <form method="dialog"><button aria-label="Close workshop details" autofocus>&times;</button></form>
+        </div>
+        <div class="faq-copy">
+          <em>Master the fundamentals. Elevate your restorations.</em>
+          <h3>Frequently Asked Questions</h3>
+          <h4>1. What will I learn in the Crown &amp; Bridge Workshop?</h4>
+          <p>You will learn the art and science of proper tooth preparation, understand how to select the right restorative material for each clinical situation, and develop the confidence to deliver predictable prosthetic outcomes.</p>
+          <p>The dental world seems obsessed with PFM and Zirconia. But guess what? There are several other materials that can offer far better solutions in the right clinical situations.</p>
+          <p>This workshop will help you clear your doubts, challenge conventional notions about tooth preparation, understand material selection, and develop the skills to design restorations that are functional, aesthetic and built to last.</p>
+          <p><strong>The goal is simple: Stop preparing teeth mechanically. Start preparing them intelligently.</strong></p>
+          <h4>3. Who should attend?</h4>
+          <ul>
+            <li>Beginners looking to build a strong foundation.</li>
+            <li>Young dentists wanting to improve their clinical skills.</li>
+            <li>Practising dentists looking to refine their preparation techniques.</li>
+            <li>All aspiring dentists who want to deliver better prosthetic outcomes.</li>
+          </ul>
+        </div>
+      </dialog>
 
       <h2 class="treat-title">OUR WORKSHOP MOMENTS</h2>
       <div id="workshop-moments" class="moments">

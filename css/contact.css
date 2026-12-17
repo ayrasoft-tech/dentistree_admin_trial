@@ -1,3 +1,20 @@
+.contact-hero::after { content: none; }
+.contact-globe {
+  position: absolute;
+  top: 36px;
+  right: max(5%, (100% - var(--wrap)) / 2);
+  width: min(29vw, 330px);
+  height: auto;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .contact-globe {
+    top: 10px;
+    right: 16px;
+    width: clamp(74px, 24vw, 112px);
+  }
+}
+
 /* Map, directions, then contact details, in the same order at every size. */
 .contact-rich-grid {
   grid-template-columns: minmax(0, 1fr);

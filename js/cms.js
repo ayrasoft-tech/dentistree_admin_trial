@@ -114,6 +114,16 @@
     var momentsEl = document.getElementById('workshop-moments');
     if (!listEl && !momentsEl) return;
 
+    var crownFaq = document.getElementById('crown-bridge-faq');
+    var learnButton = listEl && listEl.querySelector('.workshop-learn');
+    if (learnButton && crownFaq) {
+      listEl.addEventListener('click', function (event) {
+        if (!event.target.closest('.workshop-learn')) return;
+        crownFaq.showModal();
+        crownFaq.scrollTop = 0;
+      });
+    }
+
     fetchJson('data/workshops.json')
       .then(function (data) {
         if (listEl && data && Array.isArray(data.workshops)) {
@@ -180,7 +190,15 @@
 
               card.appendChild(img);
               card.appendChild(body);
-              card.appendChild(link);
+              if (learnButton && crownFaq && /^crown\s*(?:&|and)\s*bridge workshop$/i.test(String(w.title).trim())) {
+                var actions = document.createElement('div');
+                actions.className = 'workshop-actions';
+                link.textContent = 'Enquire Now →';
+                actions.append(learnButton.cloneNode(true), link);
+                card.appendChild(actions);
+              } else {
+                card.appendChild(link);
+              }
               listEl.appendChild(card);
             });
           }
