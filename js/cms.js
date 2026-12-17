@@ -70,6 +70,8 @@
         requestAnimationFrame(countUp);
       } else {
         el.textContent = String(end);
+        var stat = el.closest('.stat-banner-num');
+        if (stat) stat.classList.add('count-complete');
       }
     }
 
@@ -107,6 +109,15 @@
           animateCount(dentistCounter, 500);
         }
       });
+  }
+
+  function workshopEnquiryUrl(workshop) {
+    var config = window.DENTISTREE_CONFIG || {};
+    var number = String(config.whatsapp || '916363312164').replace(/\D/g, '');
+    var date = String(workshop.schedule || '').trim();
+    var message = 'Hi, I would like to know more about the ' + String(workshop.title).trim()
+      + (date ? ' conducted on ' + date : '') + '.';
+    return 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
   }
 
   function initWorkshops() {
@@ -167,33 +178,18 @@
                 body.appendChild(desc);
               }
 
-              var directUrl = '';
-              if (w.enquiryUrl && String(w.enquiryUrl).trim()) {
-                directUrl = String(w.enquiryUrl).trim();
-              } else if (w.enquirySubject && /^https?:\/\//i.test(String(w.enquirySubject).trim())) {
-                directUrl = String(w.enquirySubject).trim();
-              }
-
               var link = document.createElement('a');
               link.className = 'register';
-              if (directUrl && /^(https?:\/\/|mailto:|tel:)/i.test(directUrl)) {
-                link.href = directUrl;
-                if (/^https?:\/\//i.test(directUrl)) {
-                  link.target = '_blank';
-                  link.rel = 'noopener noreferrer';
-                }
-              } else {
-                var subject = (w.enquirySubject && String(w.enquirySubject).trim()) || String(w.title);
-                link.href = 'contact.html?subject=' + encodeURIComponent(subject);
-              }
-              link.textContent = 'Enquire →';
+              link.href = workshopEnquiryUrl(w);
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.textContent = 'Enquire Now →';
 
               card.appendChild(img);
               card.appendChild(body);
               if (learnButton && crownFaq && /^crown\s*(?:&|and)\s*bridge workshop$/i.test(String(w.title).trim())) {
                 var actions = document.createElement('div');
                 actions.className = 'workshop-actions';
-                link.textContent = 'Enquire Now →';
                 actions.append(learnButton.cloneNode(true), link);
                 card.appendChild(actions);
               } else {
