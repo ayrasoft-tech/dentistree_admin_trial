@@ -33,6 +33,15 @@
       "active": true
     },
     {
+      "name": "Dr. Vishal Vijayan",
+      "role": "CONSULTANT ORTHODONTIST",
+      "qualifications": "BDS, MDS (Professor, Kannur Dental College)",
+      "credentials": "Orthodontist | Aligner specialist | Lingual Orthodontics | Cleft Orthodontics",
+      "image": "/images/1797785955704.png",
+      "bio": "<p>With 13 years of dedicated experience in exclusive orthodontic practice and aligner therapy, Dr. Vishal Vijayan combines clinical expertise with a strong academic foundation. He brings over a decade of teaching experience and currently serves as an Associate Professor at Kannur Dental College.</p><p>He has undergone advanced Training and is an  expert in cleft orthodontics, lingual orthodontics, In-house Aligner Systems and skeletal Orthodontic Implant systems.</p><p>His approach Combines advanced orthodontic techniques, academic insight and personalised treatment planning to create beautifully aligned smiles and lasting confidence.</p><p>Precision. Expertise. Confident Smiles.</p>",
+      "active": true
+    },
+    {
       "name": "Amrutha Suresh",
       "role": "Dental Assistant",
       "qualifications": "Clinical Dental Assistant",
@@ -50,15 +59,6 @@
       "image": "/images/sharanya.png",
       "imageAlt": "Sharanya, Dental Assistant at DentisTree",
       "bio": "<p>Sharanya is a dedicated dental assistant with 8 years of experience in dentistry. She has good knowledge of dental procedures and is well-trained in assisting with rubber dam isolation, biomimetic restorations, and general dentistry.</p><p>Her experience and commitment contribute to providing smooth, efficient, and comfortable dental care for our patients.</p>",
-      "active": true
-    },
-    {
-      "name": "Dr. Vishal Vijayan",
-      "role": "CONSULTANT ORTHODONTIST",
-      "qualifications": "BDS, MDS (Professor, Kannur Dental College)",
-      "credentials": "Orthodontist | Aligner specialist | Lingual Orthodontics | Cleft Orthodontics",
-      "image": "/images/1797785955704.png",
-      "bio": "<p>With 13 years of dedicated experience in exclusive orthodontic practice and aligner therapy, Dr. Vishal Vijayan combines clinical expertise with a strong academic foundation. He brings over a decade of teaching experience and currently serves as an Associate Professor at Kannur Dental College.</p><p>He has undergone advanced Training and is an  expert in cleft orthodontics, lingual orthodontics, In-house Aligner Systems and skeletal Orthodontic Implant systems.</p><p>His approach Combines advanced orthodontic techniques, academic insight and personalised treatment planning to create beautifully aligned smiles and lasting confidence.</p><p>Precision. Expertise. Confident Smiles.</p>",
       "active": true
     }
   ],
