@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/config.js"></script>
   <script defer src="js/cms.js"></script>
+  <script defer src="js/workshop-brochure.js"></script>
   <style>
     /* Workshop page specific styling using #288BB4 */
     :root {
@@ -68,6 +69,31 @@
       overflow-wrap: anywhere;
     }
 
+    .workshop-thumbnail {
+      position: relative;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: var(--workshop-soft);
+      cursor: zoom-in;
+    }
+
+    .workshop-thumbnail:disabled { cursor: default; }
+    .workshop-page button { touch-action: manipulation; }
+    .workshop-thumbnail:disabled svg { display: none; }
+    .workshop-thumbnail img { object-fit: contain; height: 92px; }
+    .workshop-thumbnail svg {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 24px;
+      height: 24px;
+      padding: 4px;
+      border-radius: 50%;
+      background: var(--workshop-accent-dark);
+      color: white;
+    }
+
     .workshop-actions {
       display: flex;
       gap: 10px;
@@ -113,10 +139,101 @@
     }
 
     .workshop-faq::backdrop { background: #10232eba; }
-    body:has(.workshop-faq[open]) { overflow: hidden; }
+    html:has(.workshop-faq[open]) { overflow: hidden; }
+
+    .workshop-faq[open].has-brochure {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      width: min(1160px, calc(100% - 40px));
+      height: min(880px, 90dvh);
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .has-brochure .workshop-body {
+      display: grid;
+      grid-template-columns: 52% minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    .has-brochure .faq-copy { overflow: auto; }
+    .brochure { display: none; }
+    .has-brochure .brochure {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      min-width: 0;
+      background: #e1ebf0;
+    }
+
+    .brochure-viewport {
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      cursor: zoom-in;
+    }
+
+    .brochure-viewport img {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      max-width: calc(100% - 24px);
+      max-height: calc(100% - 24px);
+      pointer-events: none;
+      box-shadow: 0 4px 20px #10232e24;
+    }
+
+    .brochure-viewport.zoomed { cursor: grab; }
+    .brochure-viewport.zoomed:active { cursor: grabbing; }
+    .brochure-tools {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--workshop-soft);
+      padding: 6px 0;
+      font: 700 13px/1.2 var(--sans);
+      color: var(--workshop-accent-dark);
+    }
+
+    .brochure-tools button {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0 9px;
+      cursor: pointer;
+    }
+    .brochure-tools button:enabled:hover { background: #dcecf3; }
+    .brochure-tools button:disabled { opacity: .38; cursor: default; }
+    .brochure-tools [data-zoom] { font-size: 23px; }
+    .brochure-tools output { min-width: 50px; text-align: center; font-variant-numeric: tabular-nums; }
+    .brochure-tools .brochure-expand {
+      background: var(--workshop-accent-dark);
+      color: white;
+      margin-left: 8px;
+      padding-inline: 14px;
+    }
+    .brochure-tools .brochure-expand:enabled:hover { background: #165772; }
+    .brochure-expand .details-label,
+    .is-expanded .brochure-expand .expand-label,
+    .is-expanded .faq-copy { display: none; }
+    .is-expanded .brochure-expand .details-label { display: inline; }
+    .workshop-faq[open].is-expanded {
+      width: 100%;
+      height: 100dvh;
+      max-width: 100%;
+      border-radius: 0;
+    }
+    .is-expanded .workshop-body { grid-template-columns: 100%; }
+    .is-expanded .brochure { background: #152932; }
+    .workshop-page :focus-visible { outline: 3px solid var(--workshop-accent); outline-offset: 2px; }
+    .brochure-viewport:focus-visible { outline-offset: -4px; }
 
     .faq-header {
       position: sticky;
+      z-index: 1;
       top: 0;
       display: flex;
       align-items: center;
@@ -158,6 +275,19 @@
       .workshop-card p { font-size: 12px; }
       .workshop-actions { grid-column: 1 / -1; }
       .workshop-actions > * { flex: 1; padding-inline: 8px; }
+      .workshop-thumbnail img { height: 80px; }
+    }
+
+    @media (max-width: 760px) {
+      .workshop-faq[open].has-brochure:not(.is-expanded) {
+        width: calc(100% - 20px);
+        height: 94dvh;
+      }
+      .has-brochure:not(.is-expanded) .workshop-body { display: block; overflow-y: auto; }
+      .has-brochure:not(.is-expanded) .brochure { height: clamp(240px, 48dvh, 460px); }
+      .has-brochure:not(.is-expanded) .brochure-viewport:not(.zoomed) { touch-action: pan-y; }
+      .faq-header { padding: 8px 14px; }
+      .brochure-tools { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
     }
 
     .workshop-page .work-stats {
@@ -254,7 +384,13 @@
 
       <template id="workshop-card">
         <article class="workshop-card">
-          <img alt="" loading="lazy">
+          <button class="workshop-thumbnail" type="button" aria-haspopup="dialog" aria-controls="workshop-details">
+            <img alt="" loading="lazy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="7"></circle>
+              <path d="M15 15l6 6M10 7v6M7 10h6"></path>
+            </svg>
+          </button>
           <div>
             <h3></h3>
             <span class="workshop-schedule"></span>
@@ -272,7 +408,24 @@
           <h2 id="workshop-details-title"></h2>
           <form method="dialog"><button aria-label="Close workshop details" autofocus>&times;</button></form>
         </div>
-        <div class="faq-copy"></div>
+        <div class="workshop-body">
+          <div class="brochure">
+            <div class="brochure-viewport" tabindex="0" role="region" aria-label="Workshop brochure. Use plus or minus to zoom, arrow keys to pan and 0 to fit.">
+              <img alt="" draggable="false">
+            </div>
+            <div class="brochure-tools" role="group" aria-label="Brochure controls">
+              <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+              <output aria-label="Zoom level">100%</output>
+              <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+              <button type="button" class="brochure-fit" aria-label="Fit entire brochure">Fit</button>
+              <button type="button" class="brochure-expand">
+                <span class="expand-label">Expand</span>
+                <span class="details-label">Details</span>
+              </button>
+            </div>
+          </div>
+          <div class="faq-copy"></div>
+        </div>
       </dialog>
 
       <section id="workshop-moments" hidden>

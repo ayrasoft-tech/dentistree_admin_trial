@@ -22,7 +22,7 @@
     return url;
   }
 
-  function resolveImageUrl(item, fallback) {
+  function resolveImageUrl(item, fallback, fullSize) {
     var raw = '';
     if (item && typeof item.cloudinaryUrl === 'string' && item.cloudinaryUrl.trim()) {
       raw = item.cloudinaryUrl.trim();
@@ -36,7 +36,7 @@
     if (/^(javascript|data|vbscript):/i.test(raw)) return '';
 
     if (/^https?:\/\//i.test(raw)) {
-      if (raw.indexOf('res.cloudinary.com/') !== -1) {
+      if (!fullSize && raw.indexOf('res.cloudinary.com/') !== -1) {
         return optimizeCloudinaryUrl(raw);
       }
       return raw;
@@ -294,12 +294,23 @@
 
     var template = document.getElementById('workshop-card');
     var dialog = document.getElementById('workshop-details');
+    var brochure = dialog.querySelector('.brochure-viewport img');
     var momentsSection = document.getElementById('workshop-moments');
 
     function createCard(workshop) {
       var card = template.content.firstElementChild.cloneNode(true);
+      var thumbnail = card.querySelector('.workshop-thumbnail');
+      var original = resolveImageUrl(workshop, '', true);
       var img = card.querySelector('img');
-      img.src = resolveImageUrl(workshop, 'images/teeth screw.jpg');
+      thumbnail.setAttribute('aria-label', 'View brochure for ' + workshop.title);
+      thumbnail.disabled = !original;
+      img.addEventListener('error', function () {
+        thumbnail.disabled = true;
+        original = '';
+        img.alt = '';
+        img.src = 'images/teeth screw.jpg';
+      }, { once: true });
+      img.src = resolveImageUrl(workshop, '') || 'images/teeth screw.jpg';
       img.alt = String(workshop.imageAlt || '').trim() || workshop.title;
       card.querySelector('h3').textContent = workshop.title;
       card.querySelector('p').textContent = workshop.description || '';
@@ -311,12 +322,23 @@
       card.querySelector('.register').href = workshopEnquiryUrl(workshop);
       var learnButton = card.querySelector('.workshop-learn');
       learnButton.setAttribute('aria-label', 'Learn More about ' + workshop.title);
-      learnButton.addEventListener('click', function () {
+      function showDetails(expanded) {
+        dialog.classList.toggle('has-brochure', Boolean(original));
+        dialog.classList.toggle('is-expanded', expanded && Boolean(original));
+        if (original) {
+          brochure.alt = img.alt;
+          brochure.src = original;
+        }
         dialog.querySelector('h2').textContent = workshop.title;
-        dialog.querySelector('.faq-copy').replaceChildren(richText(workshop.learnMoreDescription, workshop.description || workshop.title));
+        var copy = dialog.querySelector('.faq-copy');
+        copy.replaceChildren(richText(workshop.learnMoreDescription, workshop.description || workshop.title));
         dialog.showModal();
         dialog.scrollTop = 0;
-      });
+        dialog.querySelector('.workshop-body').scrollTop = 0;
+        copy.scrollTop = 0;
+      }
+      thumbnail.addEventListener('click', function () { showDetails(true); });
+      learnButton.addEventListener('click', function () { showDetails(false); });
       return card;
     }
 
