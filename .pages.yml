@@ -47,6 +47,130 @@ content:
         options:
           min: 0
 
+  - name: doctors
+    label: Our Doctors
+    type: file
+    path: data/doctors.json
+    fields:
+      - name: hero
+        label: Page Introduction
+        type: object
+        required: true
+        fields:
+          - name: breadcrumb
+            label: Page Name in Breadcrumb
+            type: string
+            required: true
+          - name: eyebrow
+            label: Text Above Heading
+            type: string
+          - name: heading
+            label: Main Heading
+            type: string
+            required: true
+          - name: highlight
+            label: Italic Ending of Heading
+            type: string
+          - name: introduction
+            label: Introduction
+            type: text
+
+      - name: doctors
+        label: Doctors & Team
+        type: object
+        description: Add doctors and assistants here. Drag profiles to change the order on the page.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} · {role}'
+        fields:
+          - name: name
+            label: Full Name (including Dr. if applicable)
+            type: string
+            required: true
+          - name: role
+            label: Role Above Name
+            type: string
+            required: true
+          - name: qualifications
+            label: Qualifications or Job Title
+            type: string
+          - name: credentials
+            label: Specialties or Experience
+            type: string
+          - name: image
+            label: Portrait
+            type: image
+            description: Choose an existing photo or upload one. A transparent PNG or WebP matches the current portraits.
+            options:
+              media: site_images
+              rename: safe
+          - name: cloudinaryUrl
+            label: Cloudinary Portrait URL (optional)
+            type: string
+            description: Takes priority over the uploaded portrait.
+            pattern:
+              regex: '^(https?://[^\s<>]+)?$'
+              message: Enter a full image URL starting with https:// or http://.
+          - name: imageAlt
+            label: Portrait Alt Text
+            type: string
+            description: Leave blank to use the person's name and role.
+          - name: bio
+            label: Biography
+            type: rich-text
+            description: 'Use {{dentistsTrained}} to insert the current count from Home & Clinic Stats.'
+            options:
+              format: html
+              media: false
+          - name: quote
+            label: Featured Quote (optional)
+            type: text
+          - name: appointmentLabel
+            label: Appointment Button Text
+            type: string
+            description: Leave blank to hide the button on this profile.
+          - name: appointmentUrl
+            label: Appointment Link
+            type: string
+            description: Leave blank for the Contact page, or enter a full booking or WhatsApp link.
+            pattern:
+              regex: '^(/?contact(\.html)?([?#][^\s<>]*)?|(https?://|mailto:|tel:)[^\s<>]+)?$'
+              message: Use contact.html or a full web, email or telephone link.
+          - name: active
+            label: Visible on Website
+            type: boolean
+            default: true
+
+      - name: cta
+        label: Appointment Section
+        type: object
+        fields:
+          - name: eyebrow
+            label: Text Above Heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: buttonLabel
+            label: Button Text
+            type: string
+            description: Leave blank to hide the button.
+          - name: buttonUrl
+            label: Button Link
+            type: string
+            description: Leave blank for the Contact page, or enter a full booking or WhatsApp link.
+            pattern:
+              regex: '^(/?contact(\.html)?([?#][^\s<>]*)?|(https?://|mailto:|tel:)[^\s<>]+)?$'
+              message: Use contact.html or a full web, email or telephone link.
+          - name: active
+            label: Show Appointment Section
+            type: boolean
+            default: true
+
   - name: workshops
     label: Workshops
     type: file

@@ -16,8 +16,27 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setMenuOpen(false);toggle.focus()}});
     window.matchMedia('(min-width: 761px)').addEventListener('change',e=>{if(e.matches)setMenuOpen(false)});
   }
-  const items=document.querySelectorAll('.reveal');
-  if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.13});items.forEach((el,i)=>{el.style.setProperty('--i',i%5);observer.observe(el)})}else items.forEach(el=>el.classList.add('visible'));
+  const revealObserver = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      }), { threshold: .13 })
+    : null;
+  function initReveals(root) {
+    root.querySelectorAll('.reveal, [data-reveal]').forEach((el, i) => {
+      if (!revealObserver) {
+        el.classList.add('visible');
+        return;
+      }
+      el.classList.add('reveal');
+      el.style.setProperty('--i', i % 5);
+      revealObserver.observe(el);
+    });
+  }
+  initReveals(document);
+  document.addEventListener('cms:render', event => initReveals(event.target));
   const counters=document.querySelectorAll('.stat strong');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const node=entry.target,match=node.textContent.trim().match(/^(\d+)(.*)$/);countObserver.unobserve(node);if(!match)return;const end=Number(match[1]),suffix=match[2],start=performance.now(),duration=900;const tick=now=>{const progress=Math.min((now-start)/duration,1),eased=1-Math.pow(1-progress,3);node.textContent=Math.round(end*eased)+suffix;if(progress<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});counters.forEach(node=>countObserver.observe(node))}
   const y=new Date().getFullYear();document.querySelectorAll('[data-year]').forEach(el=>el.textContent=y);
   const config=window.DENTISTREE_CONFIG||{};

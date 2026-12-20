@@ -1,0 +1,64 @@
+{
+  "hero": {
+    "breadcrumb": "Our Doctors & Team",
+    "eyebrow": "The people behind your care",
+    "heading": "Clinical experience,",
+    "highlight": "human understanding.",
+    "introduction": "Meet the DentisTree clinicians and dedicated dental care team who bring careful planning, restorative expertise, and patient-centred care to our clinic."
+  },
+  "doctors": [
+    {
+      "name": "Dr. Arjun Chellath",
+      "role": "Chief Dentist",
+      "qualifications": "BDS, MDS",
+      "credentials": "Prosthodontist | Implantologist | Biomimetic Dentist | Dental Educator",
+      "image": "/images/doctor.png",
+      "imageAlt": "Dr. Arjun Chellath, Chief Dentist at DentisTree",
+      "bio": "<p>With 12 years of experience in dentistry, Dr. Arjun Chellath brings together clinical expertise, precision, and a passion for excellence.</p><p>An MDS-qualified Prosthodontist and Implantologist, he specialises in biomimetic dentistry, advanced bonded restorations, veneers, crowns, bridges, dental implants, and smile designing.</p><p>His approach goes beyond simply restoring teeth — it is about preserving what is natural, recreating what is lost, and delivering results that look, feel, and function like the real thing.</p><p>His clinical expertise also extends to root canal treatments and retreatments, surgical procedures, cast partial dentures, and complete dentures, making him well-equipped to handle a wide spectrum of restorative and rehabilitative dental needs.</p><p>Beyond clinical practice, Dr. Arjun is a passionate dental educator and trainer, conducting hands-on workshops across Kerala. Having trained over {{dentistsTrained}} dentists as of 2026, he continues to share his knowledge and inspire the next generation of clinicians.</p>",
+      "quote": "“Dentistry is not just about creating beautiful smiles. It is about restoring confidence, preserving nature, and pursuing excellence in every detail.”",
+      "appointmentLabel": "Request an Appointment",
+      "appointmentUrl": "contact.html?doctor=arjun",
+      "active": true
+    },
+    {
+      "name": "Dr. Sneha Suresh",
+      "role": "Associate Dentist",
+      "qualifications": "BDS",
+      "credentials": "Special interest in biomimetic dentistry",
+      "image": "/images/sneha.png",
+      "imageAlt": "Dr. Sneha Suresh, Associate Dentist at DentisTree",
+      "bio": "<p>Dr. Sneha Suresh is an associate dentist at DentisTree and a BDS graduate with three years of clinical experience, with a special interest in biomimetic dentistry.</p><p>She is well-versed in restorative dentistry and crown, with a focus on preserving natural tooth structure and delivering functional, aesthetic, and long-lasting dental solutions.</p><p>At DentisTree, she shares our commitment to quality, precision, and patient-centred care.</p>",
+      "appointmentLabel": "Request an Appointment",
+      "appointmentUrl": "contact.html?doctor=sneha",
+      "active": true
+    },
+    {
+      "name": "Sharanya",
+      "role": "Dental Assistant",
+      "qualifications": "Clinical Dental Assistant",
+      "credentials": "8 Years of Clinical Experience",
+      "image": "/images/sharanya.png",
+      "imageAlt": "Sharanya, Dental Assistant at DentisTree",
+      "bio": "<p>Sharanya is a dedicated dental assistant with 8 years of experience in dentistry. She has good knowledge of dental procedures and is well-trained in assisting with rubber dam isolation, biomimetic restorations, and general dentistry.</p><p>Her experience and commitment contribute to providing smooth, efficient, and comfortable dental care for our patients.</p>",
+      "active": true
+    },
+    {
+      "name": "Amrutha Suresh",
+      "role": "Dental Assistant",
+      "qualifications": "Clinical Dental Assistant",
+      "credentials": "3 Years of Clinical Experience",
+      "image": "/images/amrutha.png",
+      "imageAlt": "Amrutha Suresh, Dental Assistant at DentisTree",
+      "bio": "<p>Meet Amrutha Suresh!</p><p>Amrutha is an experienced dental assistant at DentisTree, bringing 3 years of experience in dentistry. She is specially trained in assisting with rubber dam isolation, biomimetic restorations, and a wide range of general dental procedures.</p><p>Her dedication, clinical support, and attention to detail help ensure a smooth and comfortable experience for every patient.</p>",
+      "active": true
+    }
+  ],
+  "cta": {
+    "eyebrow": "DentisTree · Thalassery, Kannur",
+    "heading": "Let's talk about your smile.",
+    "description": "Tell us what brings you in and our team will help guide your next steps.",
+    "buttonLabel": "Book an Appointment",
+    "buttonUrl": "contact.html",
+    "active": true
+  }
+}

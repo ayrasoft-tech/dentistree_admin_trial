@@ -140,16 +140,25 @@
     return url.href;
   }
 
-  function workshopDetails(workshop) {
-    // Parse in an inert template. Copy only formatted text and validated links into the dialog.
+  function richText(html, fallback, includeStats) {
+    // Parse in an inert template. Copy only formatted text and validated links.
     var template = document.createElement('template');
-    template.innerHTML = workshop.learnMoreDescription || '';
+    template.innerHTML = html || '';
     var details = document.createDocumentFragment();
 
     function copyContent(source, target) {
       source.childNodes.forEach(function (node) {
         if (node.nodeType === Node.TEXT_NODE) {
-          target.append(node.data);
+          var parts = includeStats ? node.data.split('{{dentistsTrained}}') : [node.data];
+          parts.forEach(function (text, index) {
+            if (index) {
+              var count = document.createElement('span');
+              count.dataset.stat = 'dentistsTrained';
+              count.textContent = '500';
+              target.appendChild(count);
+            }
+            target.append(text);
+          });
           return;
         }
         if (node.nodeType !== Node.ELEMENT_NODE || node.matches('script, style, iframe, svg, math, object')) return;
@@ -168,8 +177,115 @@
     }
 
     copyContent(template.content, details);
-    if (!details.textContent.trim()) details.textContent = workshop.description || workshop.title;
+    if (!details.textContent.trim()) details.textContent = fallback || '';
     return details;
+  }
+
+  function initDoctors() {
+    var list = document.getElementById('doctor-profiles');
+    if (!list) return;
+    var template = document.getElementById('doctor-profile');
+
+    function setText(root, selector, value) {
+      var element = root.querySelector(selector);
+      element.textContent = String(value || '').trim();
+      if (!element.textContent) element.remove();
+    }
+
+    function setButton(root, label, url) {
+      var button = root.querySelector('.btn');
+      var text = String(label || '').trim();
+      if (!text) {
+        button.remove();
+        return;
+      }
+      var link = String(url || '').trim();
+      var external = externalLink(link);
+      if (external) button.href = external.href;
+      else if (/^\/?contact(?:\.html)?(?:[?#][^\s<>]*)?$/.test(link)) button.href = link.replace(/^\//, '');
+      button.replaceChildren(text + ' ', button.querySelector('span'));
+    }
+
+    function createProfile(person, index) {
+      var profile = template.content.firstElementChild.cloneNode(true);
+      var portrait = profile.querySelector('.doctor-cutout-wrap');
+      var src = resolveImageUrl(person, '');
+      if (src) {
+        var img = portrait.querySelector('img');
+        img.alt = String(person.imageAlt || '').trim() || [person.name, person.role].filter(Boolean).join(', ');
+        img.loading = index === 0 ? 'eager' : 'lazy';
+        if (index % 4) img.classList.add('cutout-delay-' + (index % 4));
+        if (index >= 2) portrait.querySelector('.doctor-cutout-ring-2').remove();
+        var backup = resolveImageUrl({ image: person.image }, '');
+        img.addEventListener('error', function () {
+          if (backup && backup !== src) {
+            img.src = backup;
+            backup = '';
+          } else {
+            portrait.remove();
+          }
+        });
+        img.src = src;
+      } else {
+        portrait.remove();
+      }
+
+      setText(profile, '.eyebrow', person.role);
+      setText(profile, 'h2', person.name);
+      setText(profile, '.doctor-role', person.qualifications);
+      setText(profile, '.doctor-credentials', person.credentials);
+      profile.querySelector('.doctor-bio').appendChild(richText(person.bio, '', true));
+      setText(profile, '.quote', person.quote);
+      setButton(profile, person.appointmentLabel, person.appointmentUrl);
+      return profile;
+    }
+
+    list.setAttribute('aria-busy', 'true');
+    fetchJson('data/doctors.json')
+      .then(function (data) {
+        var people = Array.isArray(data.doctors) ? data.doctors : [];
+        var profiles = people.filter(function (person) {
+          return person && person.active !== false && typeof person.name === 'string' && person.name.trim();
+        }).map(createProfile);
+
+        var hero = document.querySelector('.page-hero');
+        if (data.hero) {
+          var intro = data.hero;
+          if (intro.breadcrumb) setText(hero, '.breadcrumb span', intro.breadcrumb);
+          setText(hero, '.eyebrow', intro.eyebrow);
+          var heading = hero.querySelector('h1');
+          if (intro.heading || intro.highlight) heading.textContent = intro.heading || '';
+          if (intro.highlight) {
+            var emphasis = document.createElement('em');
+            emphasis.textContent = intro.highlight;
+            heading.append(' ', emphasis);
+          }
+          setText(hero, '.lead', intro.introduction);
+        }
+
+        var section = document.querySelector('.cta-section');
+        var cta = data.cta;
+        if (!cta || cta.active === false || !(cta.eyebrow || cta.heading || cta.description || cta.buttonLabel)) {
+          section.remove();
+        } else {
+          setText(section, '.eyebrow', cta.eyebrow);
+          setText(section, 'h2', cta.heading);
+          setText(section, 'p', cta.description);
+          setButton(section, cta.buttonLabel, cta.buttonUrl);
+        }
+
+        if (profiles.length) {
+          list.replaceChildren(...profiles);
+          list.dispatchEvent(new Event('cms:render', { bubbles: true }));
+          initSiteStats();
+        }
+      })
+      .catch(function () {
+        // Keep the static introduction and contact link if the data is unavailable.
+      })
+      .finally(function () {
+        list.removeAttribute('aria-busy');
+      });
   }
 
   function initWorkshops() {
@@ -197,7 +313,7 @@
       learnButton.setAttribute('aria-label', 'Learn More about ' + workshop.title);
       learnButton.addEventListener('click', function () {
         dialog.querySelector('h2').textContent = workshop.title;
-        dialog.querySelector('.faq-copy').replaceChildren(workshopDetails(workshop));
+        dialog.querySelector('.faq-copy').replaceChildren(richText(workshop.learnMoreDescription, workshop.description || workshop.title));
         dialog.showModal();
         dialog.scrollTop = 0;
       });
@@ -430,6 +546,7 @@
   }
 
   initSiteStats();
+  initDoctors();
   initWorkshops();
   initGallery();
 })();
