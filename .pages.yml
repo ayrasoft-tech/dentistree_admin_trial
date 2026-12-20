@@ -55,7 +55,10 @@ content:
       - name: workshops
         label: Workshop Cards
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
         fields:
           - name: title
             label: Workshop Title
@@ -65,6 +68,14 @@ content:
             label: Short Description
             type: text
             required: true
+            description: Shown on the workshop card.
+          - name: learnMoreDescription
+            label: Learn More Description
+            type: rich-text
+            description: Shown when visitors select Learn More. Use headings, paragraphs, lists and links. Leave blank to show the short description.
+            options:
+              format: html
+              media: false
           - name: schedule
             label: Schedule / Batch Info (optional)
             type: string
@@ -85,11 +96,14 @@ content:
           - name: enquirySubject
             label: Enquiry Subject
             type: string
-            description: Plain text subject for Contact page (defaults to Workshop Title).
+            description: Workshop name in the automatic WhatsApp message. Leave blank to use the workshop title.
           - name: enquiryUrl
             label: Direct Enquiry Link / WhatsApp URL (optional)
             type: string
-            description: Optional full link such as https://wa.me/916282359225?text=Hi (no < > brackets). Overrides Contact page link if filled.
+            description: Leave blank for the clinic WhatsApp number. A link like https://wa.me/916363312164 gets the automatic message. A link with its own text or another web address is used as entered.
+            pattern:
+              regex: '^((https?://|mailto:|tel:)[^\s<>]+)?$'
+              message: Use a full web, email or telephone link without spaces or angle brackets.
           - name: active
             label: Visible on Website
             type: boolean
@@ -98,6 +112,7 @@ content:
         label: Workshop Moments Photos
         type: object
         list: true
+        description: Add a caption and an image or Cloudinary URL per photo. The section is hidden without photos.
         fields:
           - name: caption
             label: Caption
@@ -146,7 +161,9 @@ content:
             type: image
             description: Upload directly here, or paste a Cloudinary URL below.
             options:
-              media: gallery
+              media: site_images
+              path: images/gallery
+              rename: safe
           - name: cloudinaryUrl
             label: Cloudinary Image URL (optional)
             type: string

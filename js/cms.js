@@ -70,6 +70,8 @@
         requestAnimationFrame(countUp);
       } else {
         el.textContent = String(end);
+        var stat = el.closest('.stat-banner-num');
+        if (stat) stat.classList.add('count-complete');
       }
     }
 
@@ -109,114 +111,139 @@
       });
   }
 
+  function externalLink(value) {
+    var raw = String(value || '').trim();
+    if (!/^(https?:\/\/|mailto:|tel:)[^\s<>]+$/i.test(raw)) return null;
+    try {
+      return new URL(raw);
+    } catch {
+      return null;
+    }
+  }
+
+  function workshopEnquiryUrl(workshop) {
+    var url = externalLink(workshop.enquiryUrl);
+    if (!url) {
+      var config = window.DENTISTREE_CONFIG || {};
+      var number = String(config.whatsapp || '916363312164').replace(/\D/g, '');
+      url = new URL('https://wa.me/' + number);
+    }
+
+    // A bare WhatsApp number gets the same pre-filled message as the default link.
+    if (url.hostname === 'wa.me' && /^\/\d+\/?$/.test(url.pathname) && !url.searchParams.has('text')) {
+      var subject = String(workshop.enquirySubject || '').trim() || workshop.title;
+      var date = String(workshop.schedule || '').trim();
+      var message = 'Hi, I would like to know more about the ' + subject
+        + (date ? ' conducted on ' + date : '') + '.';
+      url.searchParams.set('text', message);
+    }
+    return url.href;
+  }
+
+  function workshopDetails(workshop) {
+    // Parse in an inert template. Copy only formatted text and validated links into the dialog.
+    var template = document.createElement('template');
+    template.innerHTML = workshop.learnMoreDescription || '';
+    var details = document.createDocumentFragment();
+
+    function copyContent(source, target) {
+      source.childNodes.forEach(function (node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          target.append(node.data);
+          return;
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE || node.matches('script, style, iframe, svg, math, object')) return;
+
+        var tag = node.localName;
+        var link = tag === 'a' && externalLink(node.getAttribute('href'));
+        if (link || /^(p|br|h[1-6]|ul|ol|li|strong|b|em|i|u|s|blockquote|hr|code|pre|sub|sup)$/.test(tag)) {
+          var element = document.createElement(tag);
+          if (link) element.href = link.href;
+          copyContent(node, element);
+          target.appendChild(element);
+        } else {
+          copyContent(node, target);
+        }
+      });
+    }
+
+    copyContent(template.content, details);
+    if (!details.textContent.trim()) details.textContent = workshop.description || workshop.title;
+    return details;
+  }
+
   function initWorkshops() {
     var listEl = document.getElementById('workshops');
-    var momentsEl = document.getElementById('workshop-moments');
-    if (!listEl && !momentsEl) return;
+    if (!listEl) return;
+
+    var template = document.getElementById('workshop-card');
+    var dialog = document.getElementById('workshop-details');
+    var momentsSection = document.getElementById('workshop-moments');
+
+    function createCard(workshop) {
+      var card = template.content.firstElementChild.cloneNode(true);
+      var img = card.querySelector('img');
+      img.src = resolveImageUrl(workshop, 'images/teeth screw.jpg');
+      img.alt = String(workshop.imageAlt || '').trim() || workshop.title;
+      card.querySelector('h3').textContent = workshop.title;
+      card.querySelector('p').textContent = workshop.description || '';
+
+      var schedule = card.querySelector('.workshop-schedule');
+      schedule.textContent = String(workshop.schedule || '').trim();
+      if (!schedule.textContent) schedule.remove();
+
+      card.querySelector('.register').href = workshopEnquiryUrl(workshop);
+      var learnButton = card.querySelector('.workshop-learn');
+      learnButton.setAttribute('aria-label', 'Learn More about ' + workshop.title);
+      learnButton.addEventListener('click', function () {
+        dialog.querySelector('h2').textContent = workshop.title;
+        dialog.querySelector('.faq-copy').replaceChildren(workshopDetails(workshop));
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+      return card;
+    }
 
     fetchJson('data/workshops.json')
       .then(function (data) {
-        if (listEl && data && Array.isArray(data.workshops)) {
-          var activeWorkshops = data.workshops.filter(function (w) {
-            return w && w.active !== false && w.title;
-          });
+        var workshops = Array.isArray(data.workshops) ? data.workshops : [];
+        var cards = workshops.filter(function (w) {
+          return w && w.active !== false && w.title;
+        }).map(createCard);
 
-          listEl.replaceChildren();
+        if (cards.length) {
+          listEl.replaceChildren(...cards);
+        } else {
+          listEl.querySelector('.workshop-empty').prepend('New hands-on workshop dates will be announced soon. ');
+        }
 
-          if (!activeWorkshops.length) {
-            var empty = document.createElement('div');
-            empty.className = 'workshop-empty';
-            empty.textContent = 'New hands-on workshop dates will be announced soon. Contact us to enquire about upcoming batches.';
-            listEl.appendChild(empty);
-          } else {
-            activeWorkshops.forEach(function (w) {
-              var card = document.createElement('article');
-              card.className = 'workshop-card';
+        if (!momentsSection || !Array.isArray(data.moments)) return;
+        var moments = momentsSection.querySelector('.moments');
+        data.moments.forEach(function (moment) {
+          var src = resolveImageUrl(moment, '');
+          if (!src) return;
 
-              var imgSrc = resolveImageUrl(w, 'images/teeth screw.jpg');
-              var img = document.createElement('img');
-              img.src = imgSrc;
-              img.alt = (w.imageAlt && String(w.imageAlt).trim()) || String(w.title);
-              img.loading = 'lazy';
+          var box = document.createElement('div');
+          box.className = 'moment moment--photo';
+          var caption = String(moment.caption || '').trim();
+          var img = document.createElement('img');
+          img.src = src;
+          img.alt = caption || 'DentisTree workshop moment';
+          img.loading = 'lazy';
+          box.appendChild(img);
 
-              var body = document.createElement('div');
-              var title = document.createElement('h3');
-              title.textContent = String(w.title);
-              body.appendChild(title);
-
-              if (w.schedule && String(w.schedule).trim()) {
-                var schedule = document.createElement('span');
-                schedule.className = 'workshop-schedule';
-                schedule.textContent = String(w.schedule).trim();
-                body.appendChild(schedule);
-              }
-
-              if (w.description) {
-                var desc = document.createElement('p');
-                desc.textContent = String(w.description);
-                body.appendChild(desc);
-              }
-
-              var directUrl = '';
-              if (w.enquiryUrl && String(w.enquiryUrl).trim()) {
-                directUrl = String(w.enquiryUrl).trim();
-              } else if (w.enquirySubject && /^https?:\/\//i.test(String(w.enquirySubject).trim())) {
-                directUrl = String(w.enquirySubject).trim();
-              }
-
-              var link = document.createElement('a');
-              link.className = 'register';
-              if (directUrl && /^(https?:\/\/|mailto:|tel:)/i.test(directUrl)) {
-                link.href = directUrl;
-                if (/^https?:\/\//i.test(directUrl)) {
-                  link.target = '_blank';
-                  link.rel = 'noopener noreferrer';
-                }
-              } else {
-                var subject = (w.enquirySubject && String(w.enquirySubject).trim()) || String(w.title);
-                link.href = 'contact.html?subject=' + encodeURIComponent(subject);
-              }
-              link.textContent = 'Enquire →';
-
-              card.appendChild(img);
-              card.appendChild(body);
-              card.appendChild(link);
-              listEl.appendChild(card);
-            });
+          if (caption) {
+            var cap = document.createElement('span');
+            cap.className = 'moment-caption';
+            cap.textContent = caption;
+            box.appendChild(cap);
           }
-        }
-
-        if (momentsEl && data && Array.isArray(data.moments) && data.moments.length) {
-          momentsEl.replaceChildren();
-          data.moments.forEach(function (m) {
-            if (!m) return;
-            var imgSrc = resolveImageUrl(m, '');
-            var box = document.createElement('div');
-            box.className = imgSrc ? 'moment moment--photo' : 'moment';
-
-            if (imgSrc) {
-              var img = document.createElement('img');
-              img.src = imgSrc;
-              img.alt = (m.caption && String(m.caption).trim()) || 'DentisTree workshop moment';
-              img.loading = 'lazy';
-              box.appendChild(img);
-
-              if (m.caption && String(m.caption).trim()) {
-                var cap = document.createElement('span');
-                cap.className = 'moment-caption';
-                cap.textContent = String(m.caption).trim();
-                box.appendChild(cap);
-              }
-            } else {
-              box.textContent = (m.caption && String(m.caption).trim()) || 'Workshop photo placeholder';
-            }
-
-            momentsEl.appendChild(box);
-          });
-        }
+          moments.appendChild(box);
+        });
+        momentsSection.hidden = !moments.childElementCount;
       })
       .catch(function () {
-        // Keep static HTML fallback if JSON cannot be loaded (e.g., file:// preview)
+        // The contact link remains available if the workshop data cannot load.
       });
   }
 

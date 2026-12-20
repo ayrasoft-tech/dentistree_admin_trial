@@ -1,0 +1,353 @@
+/* Illustrated treatment links: two columns on phones, four on desktop. */
+.treatment-backbar {
+  border-bottom:1px solid #f0f2ef;
+  background:#fcfdfc;
+}
+
+.treatment-backbar a {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  width:min(var(--page-width),calc(100% - 40px));
+  margin:auto;
+  padding:18px 0;
+  font-weight:700;
+  font-size:clamp(17px,2.5vw,23px);
+}
+
+.treatment-backbar svg {
+  width:24px;
+  height:24px;
+  flex-shrink:0;
+}
+
+.treatment-picker {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:34px 0 8px;
+}
+
+.treatment-picker::before,.treatment-picker::after {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  width:300px;
+  height:160px;
+  border-radius:60% 35% 55% 40%;
+  background:linear-gradient(150deg,#edf4e3,#f7faf000 70%);
+}
+
+.treatment-picker::before {
+  right:-140px;
+  top:-30px;
+  transform:rotate(-25deg);
+}
+
+.treatment-picker::after {
+  left:-200px;
+  top:140px;
+  transform:rotate(25deg);
+}
+
+.treatment-picker-inner {
+  width:min(var(--page-width),calc(100% - 28px));
+  margin:auto;
+}
+
+.treatment-heading {
+  text-align:center;
+  margin:0 auto 30px;
+  max-width:690px;
+}
+
+.treatment-heading h1 {
+  font-size:clamp(26px,5.7vw,44px);
+  line-height:1.18;
+  letter-spacing:-.035em;
+  margin:0;
+}
+
+.treatment-heading h1::after {
+  content:'';
+  display:block;
+  width:58px;
+  height:4px;
+  border-radius:4px;
+  background:#77b52a;
+  margin:16px auto;
+}
+
+.treatment-heading p {
+  font-size:clamp(14px,2.5vw,18px);
+  color:var(--muted);
+  line-height:1.5;
+  max-width:570px;
+  margin:0 auto;
+  padding-inline:10px;
+}
+
+.treatment-options {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.treatment-option {
+  --tile:#edf5e1;
+  --accent:#72b529;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-width:0;
+  min-height:136px;
+  display:grid;
+  grid-template-columns:40% 1fr;
+  align-items:center;
+  gap:5px;
+  padding:14px 12px 36px 8px;
+  border-radius:19px;
+  background:var(--tile);
+  transition:transform .2s,box-shadow .2s;
+}
+
+.treatment-option::before {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  width:110%;
+  height:70%;
+  left:14%;
+  bottom:-55%;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.075;
+  transform:rotate(-16deg);
+}
+
+.treatment-option:hover {
+  transform:translateY(-3px);
+  box-shadow:0 9px 25px #15253612;
+}
+
+.treatment-option--blue {
+  --tile:#e0f3fc;
+  --accent:#0099c5;
+}
+
+.treatment-option--yellow {
+  --tile:#fff5df;
+  --accent:#ecb517;
+}
+
+.treatment-option--mint {
+  --tile:#e8f4e2;
+  --accent:#79b94b;
+}
+
+.treatment-option--purple {
+  --tile:#f0e8fb;
+  --accent:#9770cb;
+}
+
+.treatment-option--peach {
+  --tile:#fff0e6;
+  --accent:#d98b51;
+}
+
+.treatment-art {
+  width:100%;
+  height:88px;
+  object-fit:contain;
+  filter:drop-shadow(0 5px 4px #28352612);
+}
+
+.treatment-name {
+  font-size:clamp(14px,3.7vw,23px);
+  font-weight:700;
+  letter-spacing:-.025em;
+  line-height:1.16;
+  overflow-wrap:normal;
+}
+
+.treatment-arrow {
+  position:absolute;
+  right:13px;
+  bottom:12px;
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border-radius:50%;
+  background:var(--accent);
+  color:#fff;
+  font:24px/1 Arial,sans-serif;
+}
+
+.treatment-more {
+  margin-top:16px;
+  background:#f3f8ed;
+  border-radius:19px;
+  padding:20px;
+}
+
+.treatment-more-heading {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.treatment-more-heading>svg {
+  width:52px;
+  height:52px;
+  flex-shrink:0;
+  color:#606b6c;
+}
+
+.treatment-more h2 {
+  margin:0 0 4px;
+  font-size:24px;
+  line-height:1.2;
+}
+
+.treatment-more p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.treatment-extra-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:17px;
+}
+
+.treatment-extra-links a {
+  background:#fff;
+  border:1px solid #dce7d3;
+  border-radius:30px;
+  padding:11px 15px;
+  font-size:13px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+}
+
+.treatment-extra-links a:hover {
+  border-color:var(--deep);
+}
+
+.treatment-extra-links span {
+  color:var(--deep);
+}
+
+.treatment-help {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin:22px 0 0;
+}
+
+@media(max-width:359px) {
+  .treatment-option {
+    grid-template-columns:1fr;
+    gap:3px;
+    align-content:start;
+    padding:9px 10px 40px;
+    min-height:168px;
+  }
+  .treatment-art {
+    height:65px;
+  }
+  .treatment-name {
+    font-size:15px;
+    text-align:center;
+  }
+}
+
+@media(min-width:600px) {
+  .treatment-picker {
+    padding-top:50px;
+  }
+  .treatment-picker-inner {
+    width:min(var(--page-width),calc(100% - 64px));
+  }
+  .treatment-heading {
+    margin-bottom:38px;
+  }
+  .treatment-options {
+    gap:20px;
+  }
+  .treatment-option {
+    min-height:185px;
+    padding:18px 22px 40px 14px;
+    gap:12px;
+    border-radius:24px;
+  }
+  .treatment-art {
+    height:125px;
+  }
+  .treatment-name {
+    font-size:clamp(20px,2.7vw,29px);
+  }
+  .treatment-arrow {
+    width:34px;
+    height:34px;
+    right:20px;
+    bottom:18px;
+    font-size:28px;
+  }
+  .treatment-more {
+    margin-top:22px;
+    padding:28px 34px;
+    border-radius:24px;
+  }
+  .treatment-more h2 {
+    font-size:28px;
+  }
+  .treatment-more p {
+    font-size:16px;
+  }
+  .treatment-extra-links a {
+    font-size:14px;
+    padding:12px 18px;
+  }
+  .treatment-help {
+    font-size:14px;
+  }
+}
+
+@media(min-width:1000px) {
+  .treatment-options {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  .treatment-option {
+    grid-template-columns:1fr;
+    padding:20px 22px 54px;
+    text-align:center;
+    gap:12px;
+  }
+  .treatment-art {
+    height:142px;
+  }
+  .treatment-name {
+    font-size:23px;
+  }
+  .treatment-more {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:26px;
+  }
+  .treatment-more-heading {
+    flex:1 0 300px;
+  }
+  .treatment-extra-links {
+    margin:0;
+    max-width:560px;
+    justify-content:flex-end;
+  }
+}
