@@ -33,16 +33,6 @@
       "active": true
     },
     {
-      "name": "Sharanya",
-      "role": "Dental Assistant",
-      "qualifications": "Clinical Dental Assistant",
-      "credentials": "8 Years of Clinical Experience",
-      "image": "/images/sharanya.png",
-      "imageAlt": "Sharanya, Dental Assistant at DentisTree",
-      "bio": "<p>Sharanya is a dedicated dental assistant with 8 years of experience in dentistry. She has good knowledge of dental procedures and is well-trained in assisting with rubber dam isolation, biomimetic restorations, and general dentistry.</p><p>Her experience and commitment contribute to providing smooth, efficient, and comfortable dental care for our patients.</p>",
-      "active": true
-    },
-    {
       "name": "Amrutha Suresh",
       "role": "Dental Assistant",
       "qualifications": "Clinical Dental Assistant",
@@ -50,6 +40,16 @@
       "image": "/images/amrutha.png",
       "imageAlt": "Amrutha Suresh, Dental Assistant at DentisTree",
       "bio": "<p>Meet Amrutha Suresh!</p><p>Amrutha is an experienced dental assistant at DentisTree, bringing 3 years of experience in dentistry. She is specially trained in assisting with rubber dam isolation, biomimetic restorations, and a wide range of general dental procedures.</p><p>Her dedication, clinical support, and attention to detail help ensure a smooth and comfortable experience for every patient.</p>",
+      "active": true
+    },
+    {
+      "name": "Sharanya",
+      "role": "Dental Assistant",
+      "qualifications": "Clinical Dental Assistant",
+      "credentials": "8 Years of Clinical Experience",
+      "image": "/images/sharanya.png",
+      "imageAlt": "Sharanya, Dental Assistant at DentisTree",
+      "bio": "<p>Sharanya is a dedicated dental assistant with 8 years of experience in dentistry. She has good knowledge of dental procedures and is well-trained in assisting with rubber dam isolation, biomimetic restorations, and general dentistry.</p><p>Her experience and commitment contribute to providing smooth, efficient, and comfortable dental care for our patients.</p>",
       "active": true
     }
   ],
