@@ -3,29 +3,44 @@
     {
       "title": "DentisTree Clinical Team",
       "caption": "Dr. Arjun Chellath and the DentisTree clinical team in Thalassery, Kannur.",
-      "category": "Clinic",
       "image": "/images/optimized/clinicians.webp",
       "published": true
     },
     {
       "title": "Patient Consultation",
       "caption": "Thoughtful, patient-centred treatment planning designed around preserving natural teeth.",
-      "category": "Clinic",
       "image": "/images/optimized/consultation.webp",
       "published": true
     },
     {
       "title": "Happy patient after a Veneer makeover",
       "caption": "She came to us all the way from Germany! ",
-      "category": "Clinic",
       "image": "/images/gallery/img-9723.jpeg",
       "published": true
     },
     {
       "title": "A case of 6 unit veneer",
       "caption": "3 years ago the patient's mother came to us with a complaint that her daughter doesn't smile. Look what we have achieved! ",
-      "category": "Clinic",
       "image": "/images/gallery/dentistree-6-unit-veneer-original-photo-no-logo.jpg",
+      "published": true
+    },
+    {
+      "title": "When we treated 2 little gems!",
+      "caption": "Both their parents came to us worried! And here's what happened.... Two little smiles, restored. Two happy hearts. And profound happiness for us. ❤️",
+      "image": "/images/gallery/dentistree-tooth-fragment-optimized.png",
+      "published": true
+    },
+    {
+      "title": "A poor smile treated!",
+      "caption": "Restoring smiles, preserving confidence is even more rewarding when the results stand the test of time. 3 years and counting.",
+      "image": "/images/gallery/dentistree-case-website.jpg",
+      "published": true
+    },
+    {
+      "title": "Treated a case with severe spacing between teeth",
+      "caption": "She came to us worried after being advised 12 RCTs and 12 crowns to improve her smile.\nGuess what? Zero RCTs. Zero crowns. Just 4 units of veneers.\nSometimes, preserving natural teeth is the best smile makeover. ❤️",
+      "category": "Clinic",
+      "image": "/images/gallery/dentistree-case-followup-optimized.png",
       "published": true
     }
   ]
