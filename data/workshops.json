@@ -29,5 +29,27 @@
       "enquiryUrl": "https://wa.me/916363312164",
       "active": true
     }
+  ],
+  "moments": [
+    {
+      "caption": "Veneer Workshop",
+      "image": "/images/workshops/img-20261223-wa0072.jpg"
+    },
+    {
+      "caption": "IDA Palakkad",
+      "image": "/images/workshops/img-20261223-wa0071.jpg"
+    },
+    {
+      "caption": "Crown & Bridge Workshop",
+      "image": "/images/workshops/img-20261223-wa0073.jpg"
+    },
+    {
+      "caption": "PBR Workshop",
+      "image": "/images/workshops/img-20261223-wa0075.jpg"
+    },
+    {
+      "caption": "IDA North Malabar",
+      "image": "/images/workshops/img-20261223-wa0076.jpg"
+    }
   ]
 }
