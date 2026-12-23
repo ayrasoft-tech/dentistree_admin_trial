@@ -16,7 +16,16 @@
     },
     {
       "title": "Happy patient after a Veneer makeover",
+      "caption": "She came to us all the way from Germany! ",
+      "category": "Clinic",
       "image": "/images/gallery/img-9723.jpeg",
+      "published": true
+    },
+    {
+      "title": "A case of 6 unit veneer",
+      "caption": "3 years ago the patient's mother came to us with a complaint that her daughter doesn't smile. Look what we have achieved! ",
+      "category": "Clinic",
+      "image": "/images/gallery/dentistree-6-unit-veneer-original-photo-no-logo.jpg",
       "published": true
     }
   ]
