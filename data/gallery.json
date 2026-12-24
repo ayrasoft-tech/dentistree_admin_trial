@@ -48,6 +48,20 @@
       "category": "Clinic",
       "image": "/images/gallery/dentistree-case-followup-optimized.png",
       "published": true
+    },
+    {
+      "title": "Rubberdam isolation",
+      "caption": "All our cases are done strictly under rubberdam one of the most important aspects of biomimetic dentistry.",
+      "category": "Biomimetic Dentistry",
+      "image": "/images/gallery/screenshot-2026-12-24-11-05-24-95-92460851df6f172a4592fca41cc2d2e6.jpg",
+      "published": true
+    },
+    {
+      "title": "2 year review of 2 crowns",
+      "caption": "We believe in doing works that are realistic and stand the test of time.",
+      "category": "Clinic",
+      "image": "/images/gallery/tooth-25-26-website.jpg",
+      "published": true
     }
   ]
 }
